@@ -10,7 +10,7 @@ Note: OpenICL requires Python 3.8+.
 
 **Installation for local development:**
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Sheng-Ze/RAA
 
 cd RAA
 pip install -e .
