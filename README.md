@@ -236,32 +236,6 @@ comparable to D.Va.
 *Runtime denotes total demonstration-selection time before final
 inference, as reported in the paper.*
 
-## Installation
-
-The implementation is built on OpenICL and requires Python 3.8 or later.
-
-``` bash
-git clone https://github.com/Sheng-Ze/RAA.git
-cd RAA
-pip install -e .
-```
-
-## Quick Start
-
-The following example runs 8-shot RAA on TREC using the classification
-hyperparameters reported in the paper:
-
-``` bash
-python exp/exp.py \
-    --ice_num 8 \
-    --candidate_num 30 \
-    --method raa \
-    --model_name "/path/to/your/model" \
-    --select_time 2 \
-    --alpha 0.4 \
-    --tasks trec
-```
-
 **Main arguments**
 
 | Argument          | Description                                    | Example |
