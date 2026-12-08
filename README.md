@@ -18,39 +18,36 @@ Learning
 in-context demonstrations through response-aligned anchors.</em>
 </p>
 </div>
- <div align="center">
-
-## Overview
-
-We propose **Response-Aligned Anchor (RAA)**, a training-free method for query-specific demonstration selection in in-context learning (ICL).
-
+---
+Overview
+In-context learning (ICL) performance is highly sensitive to the
+demonstrations included in the prompt. Existing selection methods
+commonly rely on lexical or semantic similarity, input likelihood, or
+effectiveness measured on fixed labeled examples. However, these signals
+may not accurately reflect how a candidate demonstration will affect the
+current query.
+Response-Aligned Anchor (RAA) addresses this problem by identifying
+a labeled example whose response to a shared probe is most aligned with
+the query. This example serves as an observable proxy for evaluating
+candidate demonstrations. RAA then combines anchor-side effectiveness
+with query-side compatibility to select the final demonstrations.
 <p align="center">
-  <img src="assets/metric_alignment.png" width="85%" alt="Oracle Utility Alignment">
+<img src="assets/overview.png" alt="Overview of the RAA framework" width="96%">
 </p>
-
-RAA achieves the strongest alignment with oracle demonstration utility, reaching a Spearman correlation of **0.516** and Oracle Utility@8 of **10.868** on TREC.
-Existing methods mainly rely on input similarity or fixed labeled validation examples, which may not accurately reflect demonstration effectiveness for a specific query. RAA addresses this issue by identifying a labeled anchor whose response to a shared probe is most aligned with the query. The selected anchor then serves as an observable proxy for evaluating candidate demonstrations.
-
 <p align="center">
-  <img src="assets/overview.png" width="95%" alt="RAA Framework">
+<em>Overview of RAA. A shared probe identifies a response-aligned
+anchor; candidate demonstrations are then ranked using anchor-side and
+query-side evidence.</em>
 </p>
-
-## Method
-
-RAA consists of two stages:
-
-1. **Response-Aligned Anchor Selection.** A shared probe is applied to the query and candidate anchors. RAA selects the anchor with the smallest response distance, identifying a labeled example that behaves most similarly to the query under the same contextual evidence.
-
-2. **Anchor-Guided Candidate Scoring.** Candidate demonstrations are evaluated using two complementary signals: anchor-side effectiveness and query-side compatibility.
-
-The final scoring function is:
-
-$$
-s(d)=(1-\alpha)V(d)+\alpha Q(d),
-$$
-
-where \(V(d)\) measures candidate effectiveness on the selected anchor, and \(Q(d)\) measures its compatibility with the query.
-
+Experimental Results
+Benchmarks and Models
+RAA is evaluated on both natural language understanding (NLU) and
+natural language generation (NLG) tasks.
+Category	Benchmarks
+NLU	TREC, CR, SST-5, SST-2, AG News, Subj, SNLI
+NLG	FLORES German-to-Russian (de-ru), FLORES English-to-Chinese (en-zh), SAMSum
+The evaluated backbones include GPT2-XL (1.5B),
+Llama-3.2-3B-Base, and Qwen3-8B-Base. 
 Repository Structure
 ``` text
 RAA/
@@ -62,18 +59,16 @@ RAA/
 ├── requirements.txt
 ├── setup.py
 └── README.md
-```
-
-
-
-
-## Citation
-
-```bibtex
+Citation
+If you find this work useful, please cite:
+``` bibtex
 @inproceedings{pang2027raa,
-  title={RAA: Response-Aligned Anchor for Demonstration Selection in In-Context Learning},
-  author={Pang, Guangyang and Zhang, Xianchao and Gao, Yunlong and Liu, Xinyue and Zong, Linlin and Liang, Wenxin},
-  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-  year={2027}
+  title     = {RAA: Response-Aligned Anchor for Demonstration Selection in In-Context Learning},
+  author    = {Pang, Guangyang and Zhang, Xianchao and Gao, Yunlong and
+               Liu, Xinyue and Zong, Linlin and Liang, Wenxin},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
 }
 ```
+License
+This project is released under the Apache-2.0 License.
