@@ -24,6 +24,11 @@ in-context demonstrations through response-aligned anchors.</em>
 
 We propose **Response-Aligned Anchor (RAA)**, a training-free method for query-specific demonstration selection in in-context learning (ICL).
 
+<p align="center">
+  <img src="assets/metric_alignment.png" width="85%" alt="Oracle Utility Alignment">
+</p>
+
+RAA achieves the strongest alignment with oracle demonstration utility, reaching a Spearman correlation of **0.516** and Oracle Utility@8 of **10.868** on TREC.
 Existing methods mainly rely on input similarity or fixed labeled validation examples, which may not accurately reflect demonstration effectiveness for a specific query. RAA addresses this issue by identifying a labeled anchor whose response to a shared probe is most aligned with the query. The selected anchor then serves as an observable proxy for evaluating candidate demonstrations.
 
 <p align="center">
@@ -59,13 +64,6 @@ RAA is evaluated on seven NLU datasets and three NLG benchmarks, using GPT2-XL, 
 
 *Average accuracy (%).*
 
-**Oracle Utility Alignment**
-
-<p align="center">
-  <img src="assets/metric_alignment.png" width="85%" alt="Oracle Utility Alignment">
-</p>
-
-RAA achieves the strongest alignment with oracle demonstration utility, reaching a Spearman correlation of **0.516** and Oracle Utility@8 of **10.868** on TREC.
 
 ## Citation
 
