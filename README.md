@@ -20,16 +20,6 @@ in-context demonstrations through response-aligned anchors.</em>
 </div>
  <div align="center">
 
-# RAA: Response-Aligned Anchor
-
-**AAAI 2027**
-
-*Response-Aligned Anchor for Demonstration Selection in In-Context Learning*
-
-[![GitHub](https://img.shields.io/badge/Code-GitHub-black?logo=github)](https://github.com/Sheng-Ze/RAA)
-
-</div>
-
 ## Overview
 
 We propose **Response-Aligned Anchor (RAA)**, a training-free method for query-specific demonstration selection in in-context learning (ICL).
