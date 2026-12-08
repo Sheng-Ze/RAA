@@ -51,18 +51,20 @@ $$
 
 where \(V(d)\) measures candidate effectiveness on the selected anchor, and \(Q(d)\) measures its compatibility with the query.
 
-## Experiments
+Repository Structure
+``` text
+RAA/
+├── docs/          # Documentation
+├── examples/      # Usage examples
+├── exp/           # Experiment entry points
+├── openicl/       # OpenICL-based implementation
+├── scripts/       # Utility and experiment scripts
+├── requirements.txt
+├── setup.py
+└── README.md
+```
 
-RAA is evaluated on seven NLU datasets and three NLG benchmarks, using GPT2-XL, Llama-3.2-3B-Base, and Qwen3-8B-Base.
 
-**Main Results**
-
-| Backbone | Best Baseline | RAA | Improvement |
-|---|---:|---:|---:|
-| Qwen3-8B | 84.35 | **85.37** | +1.02 |
-| Llama-3.2-3B | 80.58 | **81.39** | +0.81 |
-
-*Average accuracy (%).*
 
 
 ## Citation
